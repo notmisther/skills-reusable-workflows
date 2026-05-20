@@ -1,0 +1,16 @@
+on:
+    workflow_call:
+            inputs:
+                        node:
+                                        required:  true
+                                                        type:  string
+    jobs:
+    build:
+    runs-on: ubuntu-lastest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    -name: Output the input value
+    run:
+      echo "The node version to use is: ${{ inputs.node }}"
